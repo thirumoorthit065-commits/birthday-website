@@ -1,0 +1,1220 @@
+
+/* =====================================
+   RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #10232a;
+    --dark-gold: #a77a36;
+    --maroon: #c88098;
+    --cream: #fff2d9;
+}
+
+html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+body {
+    background: var(--maroon);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+
+/* =====================================
+   PAGE 1 - WELCOME
+===================================== */
+
+.welcome {
+    height: 100vh;
+    min-height: 620px;
+    width: 100%;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #cd7e8f 0%,
+        #d8bdc5 55%,
+        #c13d7a 100%
+    );
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--dark-gold);
+    outline-offset: 5px;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 8;
+    text-align: center;
+    width: 90%;
+    max-width: 750px;
+    animation: welcomeReveal 2s ease forwards;
+}
+
+.small-heading {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.welcome h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 7vw, 75px);
+    color: var(--gold);
+    letter-spacing: 5px;
+    line-height: 1.3;
+    text-shadow: 0 0 25px #e3a94d66;
+}
+
+.welcome-subtitle {
+    margin-top: 20px;
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+.gold-line {
+    width: 120px;
+    height: 2px;
+    margin: 25px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    background: linear-gradient(
+        135deg,
+        #f5d994,
+        #b17b31
+    );
+
+    border: 1px solid #ffe7aa;
+    padding: 16px 30px;
+    color: #f93d7c;
+
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .4s;
+
+    position: relative;
+    z-index: 10;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 30px #e7c47e88;
+}
+
+
+/* =====================================
+   WEDDING MUSIC BUTTON
+===================================== */
+
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    border: 1px solid #fff0b5;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #f5df9b
+    );
+
+    color: #310d19;
+
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+    transition: .4s;
+}
+
+.music-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 25px #f5d994;
+}
+
+.music-button:active {
+    transform: scale(.95);
+}
+
+
+/* =====================================
+   PALACE DOORS
+===================================== */
+
+.door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+
+    background-color: #e4a0b7;
+
+    border: 5px ridge #bd914d;
+    z-index: 4;
+
+    transition: transform 2.5s cubic-bezier(.7, 0, .2, 1);
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+    background-size: 90% 85%;
+    background-position: center;
+}
+
+.door-left {
+    left: 0;
+    border-right: 5px solid var(--gold);
+
+    background-image:
+        linear-gradient(
+            rgba(222, 66, 118, 0.1),
+            rgba(228, 66, 120, 0.1)
+        ),
+        url("assets/left-door.jpg");
+}
+
+.door-right {
+    right: 0;
+    border-left: 5px solid var(--gold);
+
+    background-image:
+        linear-gradient(
+            rgba(49, 13, 25, 0.10),
+            rgba(49, 13, 25, 0.10)
+        ),
+        url("assets/right-door.jpg");
+}
+
+
+/* DOOR INNER DESIGN */
+
+.door-frame {
+    position: absolute;
+    inset: 15px;
+    border: 2px solid var(--gold);
+
+    box-shadow:
+        inset 0 0 25px #e7c47e33,
+        0 0 15px #e7c47e22;
+}
+
+.door-ornament {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: var(--gold);
+    font-size: clamp(30px, 6vw, 65px);
+}
+
+.door-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: clamp(45px, 8vw, 90px);
+    color: var(--gold);
+    text-shadow: 0 0 30px gold;
+}
+
+
+/* OPEN DOORS */
+
+.welcome.open .door-left {
+    transform: translateX(-100%);
+}
+
+.welcome.open .door-right {
+    transform: translateX(100%);
+}
+
+
+/* DOOR HINT */
+
+.door-hint {
+    position: absolute;
+    bottom: 35px;
+    z-index: 8;
+
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    animation: pulse 2s infinite;
+    transition: opacity .5s;
+
+    pointer-events: none;
+}
+
+.welcome.open .door-hint {
+    opacity: 0;
+}
+
+
+/* =====================================
+   PARTICLES AND PETALS
+===================================== */
+
+.particles,
+.petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particles {
+    z-index: 2;
+}
+
+.petals {
+    z-index: 7;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 12px gold;
+
+    animation: sparkle linear infinite;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #f4b6bb;
+    animation: fall linear infinite;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+#mainContent {
+    display: block;
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+#mainContent > section,
+#mainContent > footer {
+    display: none;
+
+    min-height: 100vh;
+    width: 100%;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    padding: 70px 20px;
+    text-align: center;
+}
+
+#mainContent > section.active,
+#mainContent > footer.active {
+    display: flex;
+    animation: pageEnter .8s ease;
+}
+
+
+/* =====================================
+   WEDDING INVITATION PAGE
+===================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px 15px !important;
+
+    overflow: hidden;
+
+    background-color: #d594a9 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(229, 151, 177, 0.55),
+            rgba(235, 162, 186, 0.55)
+        ),
+        url("assets/couple-bg.jpg") !important;
+
+    background-size:
+        100% 100%,
+        min(525px, 90vw) min(788px, 96vh) !important;
+
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 420px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+
+    font-size: clamp(24px, 4vw, 38px) !important;
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: 1px;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 15px auto;
+    padding: 0 5px;
+
+    overflow-wrap: break-word;
+}
+
+.hero .small-heading {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+
+/* COUPLE NAMES */
+
+.couple-names {
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto;
+}
+
+.couple-names h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+
+    font-size: clamp(23px, 3.5vw, 34px);
+    line-height: 1.4;
+
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* HEART */
+
+.heart,
+.love-symbol {
+    color: #ffb0bd;
+    font-size: 35px;
+
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+}
+
+
+/* FOREVER */
+
+.forever {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+
+    padding: 0 8px;
+    margin-bottom: 15px;
+}
+
+
+/* WEDDING DATE */
+
+.wedding-date {
+    color: #f5d58a;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+
+    font-size: 16px;
+    letter-spacing: 3px;
+
+    margin-top: 15px;
+
+    text-shadow: 0 0 8px rgba(255, 215, 120, 0.6);
+    animation: weddingDateGlow 2s ease-in-out infinite alternate;
+}
+
+
+/* =====================================
+   OTHER PAGE BACKGROUNDS
+===================================== */
+
+.couple-section,
+.invitation {
+    background-color: #d38da4 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(229, 151, 177, 0.55),
+            rgba(235, 162, 186, 0.55)
+        ),
+        url("assets/couple-bg.jpg") !important;
+
+    background-size:
+        100% 100%,
+        420px 630px !important;
+
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+section h2,
+footer h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+}
+
+
+/* =====================================
+   COUPLE SECTION
+===================================== */
+
+.couple-section {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.couple-section h2 {
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+.couple-gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.person-card {
+    width: 250px;
+    padding: 20px;
+
+    border: 1px solid var(--dark-gold);
+    background: #e55e8b;
+
+    transition: .5s;
+    border-radius: 120px 120px 15px 15px;
+}
+
+.person-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #d9a54b44;
+}
+
+.person-card img {
+    width: 100%;
+    height: 270px;
+
+    object-fit: contain;
+    border-radius: 100px 100px 10px 10px;
+}
+
+.person-card h3 {
+    color: var(--gold);
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+}
+
+.person-card p {
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+.invitation h2,
+.location h2 {
+    font-size: 40px;
+    margin: 20px;
+}
+
+.invitation h3 {
+    color: var(--gold);
+    font-size: 28px;
+    margin: 30px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.countdown div {
+    width: 105px;
+    padding: 20px 10px;
+
+    background: #bd3d63;
+    border: 1px solid var(--gold);
+}
+
+.countdown span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.countdown small {
+    display: block;
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   WEDDING DETAILS
+===================================== */
+
+.details {
+    text-align: center;
+    padding: 100px 20px;
+    background: #ea6093;
+}
+
+.details h2 {
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+.detail-card {
+    max-width: 350px;
+    width: 100%;
+    padding: 35px;
+
+    border: 1px solid var(--dark-gold);
+    margin: 20px auto;
+
+    background: #dc4779;
+}
+
+.detail-card h3 {
+    color: var(--gold);
+    margin: 15px;
+    letter-spacing: 3px;
+}
+
+.detail-card p {
+    margin: 10px;
+}
+
+.detail-icon {
+    color: var(--gold);
+    font-size: 45px;
+}
+
+
+/* =====================================
+   LOCATION
+===================================== */
+
+.location {
+    text-align: center;
+    padding: 110px 20px;
+
+    background: radial-gradient(
+        ellipse,
+        #de4269,
+        #c66e8b 75%
+    );
+}
+
+
+/* MAP BUTTON */
+
+.map-button {
+    margin-top: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f5d994,
+        #b17b31
+    );
+
+    padding: 15px 30px;
+    color: #a32b53;
+
+    text-decoration: none;
+    display: inline-block;
+
+    font-family: 'Cinzel', serif;
+    transition: .4s;
+}
+
+.map-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #e7c47e88;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 110px 20px;
+
+    border-top: 1px solid var(--dark-gold);
+
+    background: radial-gradient(
+        ellipse,
+        #de4269,
+        #c66e8b 75%
+    );
+}
+
+footer h2 {
+    font-size: 32px;
+    margin: 25px;
+}
+
+footer p {
+    margin: 15px;
+}
+
+footer small {
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+
+/* =====================================
+   PAGE NAVIGATION
+===================================== */
+
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.page-navigation button {
+    border-radius: 30px;
+}
+
+.page-number {
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes sparkle {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4;
+    }
+}
+
+@keyframes welcomeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes weddingDateGlow {
+    from {
+        text-shadow: 0 0 5px #d8ad55;
+    }
+
+    to {
+        text-shadow:
+            0 0 15px #ffe5a0,
+            0 0 28px #d8ad55;
+    }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .welcome {
+        min-height: 550px;
+    }
+
+    .welcome h1 {
+        font-size: 35px;
+        letter-spacing: 3px;
+    }
+
+    .small-heading {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-subtitle {
+        font-size: 13px;
+    }
+
+    .door-hint {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .door-ornament {
+        font-size: 30px;
+    }
+
+    .door-star {
+        font-size: 45px;
+    }
+
+    .door-left,
+    .door-right {
+        background-size: 95% 80%;
+    }
+
+    .hero {
+        padding: 25px 12px !important;
+
+        background-size:
+            100% 100%,
+            min(420px, 90vw) min(650px, 90vh) !important;
+    }
+
+    .hero > * {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 25px !important;
+        letter-spacing: 0;
+    }
+
+    .hero .small-heading {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero .couple-names h2 {
+        font-size: 23px;
+    }
+
+    .hero .forever {
+        font-size: 15px;
+    }
+
+    .hero .wedding-date {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .couple-gallery {
+        gap: 25px;
+    }
+
+    .person-card {
+        width: 220px;
+    }
+
+    .couple-section h2,
+    .details h2 {
+        font-size: 30px;
+    }
+
+    .countdown div {
+        width: 75px;
+    }
+
+    .countdown span {
+        font-size: 23px;
+    }
+
+    .couple-section,
+    .invitation {
+        background-size:
+            100% 100%,
+            85vw auto !important;
+    }
+
+    .invitation h2,
+    .location h2 {
+        font-size: 30px;
+    }
+
+    footer h2 {
+        font-size: 24px;
+    }
+
+    .music-button {
+        bottom: 15px;
+        right: 12px;
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media screen and (max-width: 360px) {
+
+    .hero {
+        padding: 20px 10px !important;
+    }
+
+    .hero h1 {
+        font-size: 22px !important;
+    }
+
+    .couple-names h2 {
+        font-size: 19px !important;
+    }
+
+    .hero .wedding-date {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .person-card {
+        width: 90%;
+    }
+}
+
+
+/* =====================================
+   NORMAL MOBILE
+===================================== */
+
+@media screen and (min-width: 361px) and (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 25px !important;
+    }
+
+    .couple-names h2 {
+        font-size: 23px;
+    }
+
+    .person-card {
+        width: 85%;
+        max-width: 250px;
+    }
+}
+
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .hero h1 {
+        font-size: 38px !important;
+    }
+
+    .couple-names h2 {
+        font-size: 32px;
+    }
+
+    .person-card {
+        width: 230px;
+    }
+}
+
+
+/* =====================================
+   LAPTOP AND DESKTOP
+===================================== */
+
+@media screen and (min-width: 1025px) {
+
+    .hero h1 {
+        font-size: 38px !important;
+    }
+
+    .couple-gallery {
+        gap: 45px;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE IMAGES
+===================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* PREVENT SIDE SCROLL */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
+/* RESPONSIVE BUTTONS */
+
+button,
+.map-button {
+    max-width: 95%;
+    white-space: normal;
+}
+
+
+/* =====================================
+   COUNTDOWN MOBILE
+===================================== */
+
+@media screen and (max-width: 400px) {
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .countdown div {
+        width: 68px;
+        padding: 15px 5px;
+    }
+
+    .countdown span {
+        font-size: 21px;
+    }
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* MOBILE DOOR PHOTO SIZE FIX */
+@media (max-width: 600px) {
+
+    .door-left,
+    .door-right {
+        background-repeat: no-repeat !important;
+        background-size: 90% 65% !important;
+        background-position: center center !important;
+    }
+
+    .door {
+        height: 100%;
+    }
+
+}
+
+/* DOOR OPENING ANIMATION FIX */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 5;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 2.5s ease-in-out;
+    transform: translateX(0);
+    will-change: transform;
+}
+
+.door-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.door-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+/* Door opens after button click */
+
+.welcome.open .door-left {
+    transform: translateX(-100%);
+}
+
+.welcome.open .door-right {
+    transform: translateX(100%);
+}
+
+/* Button stays above doors */
+
+.welcome-text {
+    position: relative;
+    z-index: 10;
+}
+
+#enterBtn {
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 600px) {
+    .door {
+        background-position: center;
+    }
+
+    .welcome.open .door-left {
+        transform: translateX(-100%);
+    }
+
+    .welcome.open .door-right {
+        transform: translateX(100%);
+    }
+}

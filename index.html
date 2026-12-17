@@ -1,0 +1,467 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#310d19">
+
+    <title>Sathiyamoorthi ❤️ Vaitheeswari Wedding</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* WELCOME SCREEN */
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* DOOR PANELS */
+        .door {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 5;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: transform 2.5s ease-in-out;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        .door-left {
+            left: 0;
+            background-image: url("assets/left-door.jpg");
+            background-position: right center;
+            transform: translateX(0);
+        }
+
+        .door-right {
+            right: 0;
+            background-image: url("assets/right-door.jpg");
+            background-position: left center;
+            transform: translateX(0);
+        }
+
+        /* OPEN BOTH DOORS */
+        .welcome.open .door-left {
+            transform: translateX(-100%);
+        }
+
+        .welcome.open .door-right {
+            transform: translateX(100%);
+        }
+
+        /* WELCOME CONTENT */
+        .welcome-text {
+            position: relative;
+            z-index: 10;
+        }
+
+        #enterBtn {
+            position: relative;
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .door-hint {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* MUSIC CREDIT */
+        .music-credit {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #fff0b5;
+        }
+
+        .music-credit a {
+            color: #f5df9b;
+        }
+
+        /* MOBILE DOORS */
+        @media (max-width: 600px) {
+            .door {
+                background-size: cover;
+            }
+
+            .welcome.open .door-left {
+                transform: translateX(-100%);
+            }
+
+            .welcome.open .door-right {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="weddingAudio" loop preload="auto">
+        <source src="assets/wedding-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PARTICLES -->
+    <div class="particles" id="particles"></div>
+    <div class="petals" id="petals"></div>
+
+
+    <!-- WELCOME PAGE -->
+    <section class="welcome" id="welcome">
+
+        <div class="welcome-text">
+
+            <p class="small-heading">
+                ✦ YOU ARE CORDIALLY INVITED ✦
+            </p>
+
+            <h1>
+                THE ROYAL<br>
+                WEDDING
+            </h1>
+
+            <p class="welcome-subtitle">
+                Sathiyamoorthi ❤️ Vaitheeswari
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p class="welcome-subtitle">
+                A Beautiful Beginning of Forever
+            </p>
+
+            <button type="button" id="enterBtn">
+                ENTER CELEBRATION ✧
+            </button>
+
+        </div>
+
+
+        <!-- LEFT DOOR -->
+        <div class="door door-left"></div>
+
+        <!-- RIGHT DOOR -->
+        <div class="door door-right"></div>
+
+
+        <div class="door-hint">
+            ✧ OPEN THE ROYAL GATES ✧
+        </div>
+
+    </section>
+
+
+
+    <!-- MAIN WEDDING CONTENT -->
+    <main id="mainContent" style="display:none;">
+
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <p class="small-heading">
+                WITH THE BLESSINGS OF OUR FAMILIES
+            </p>
+
+            <h1>Wedding Invitation</h1>
+
+            <div class="gold-line"></div>
+
+            <div class="couple-names">
+
+                <h2>Sathiyamoorthi</h2>
+
+                <span class="heart">♥</span>
+
+                <h2>Vaitheeswari</h2>
+
+            </div>
+
+            <p class="forever">
+                Two Hearts. One Beautiful Beginning.
+            </p>
+
+            <p class="wedding-date">
+                10 FEBRUARY 2027
+            </p>
+
+        </section>
+
+
+
+        <!-- COUPLE SECTION -->
+        <section class="couple-section">
+
+            <p class="small-heading">
+                MADE FOR EACH OTHER
+            </p>
+
+            <h2>Meet The Couple</h2>
+
+            <div class="couple-gallery">
+
+                <div class="person-card">
+
+                    <img src="assets/wedding-cartoon.png"
+                         alt="Groom">
+
+                    <h3>Sathiyamoorthi</h3>
+
+                    <p>The Groom</p>
+
+                </div>
+
+
+                <div class="love-symbol">♥</div>
+
+
+                <div class="person-card">
+
+                    <img src="assets/bride-cartoon.png"
+                         alt="Bride">
+
+                    <h3>Vaitheeswari</h3>
+
+                    <p>The Bride</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- COUNTDOWN SECTION -->
+        <section class="invitation">
+
+            <p class="small-heading">
+                SAVE THE DATE
+            </p>
+
+            <h2>Our Wedding Day</h2>
+
+            <div class="gold-line"></div>
+
+            <h3 class="wedding-date">
+                10 February 2027
+            </h3>
+
+            <p>
+                Sathiyamoorthi &amp; Vaitheeswari
+                warmly invite you to celebrate their special day.
+            </p>
+
+
+            <div class="countdown">
+
+                <div>
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div>
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div>
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div>
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- WEDDING DETAILS -->
+        <section class="details">
+
+            <p class="small-heading">
+                JOIN OUR CELEBRATION
+            </p>
+
+            <h2>Wedding Details</h2>
+
+
+            <div class="detail-card">
+
+                <div class="detail-icon">✿</div>
+
+                <h3>MUHURTHAM</h3>
+
+                <p>Sathiyamoorthi ❤️ Vaitheeswari</p>
+
+                <p>Wedding Ceremony</p>
+
+                <p>Time: 5:00 AM</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <div class="detail-icon">♛</div>
+
+                <h3>VENUE</h3>
+
+                <p>Chinnakesava Perumal Kovil</p>
+
+                <p>A.Gollahalli, Dharmapuri</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LOCATION SECTION -->
+        <section class="location">
+
+            <p class="small-heading">
+                WE ARE WAITING FOR YOU
+            </p>
+
+            <h2>Join Us On Our Special Day</h2>
+
+            <div class="gold-line"></div>
+
+            <div class="detail-icon">📍</div>
+
+            <h3>Chinnakesava Perumal Kovil</h3>
+
+            <p>A.Gollahalli, Dharmapuri</p>
+
+            <p>
+                Your presence will make our celebration beautiful.
+            </p>
+
+            <a href="https://maps.app.goo.gl/vqXJdYeK5rUY1gJbA"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="map-button">
+                📍 VIEW LOCATION ↗
+            </a>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>WITH LOVE &amp; BLESSINGS</p>
+
+            <h2>Sathiyamoorthi ♥ Vaitheeswari</h2>
+
+            <p>
+                Thank you for being a part of our happiness.
+            </p>
+
+            <div class="gold-line"></div>
+
+            <small>MADE WITH LOVE</small>
+
+            <p class="music-credit">
+                Music by
+                <a href="https://pixabay.com/users/dinuinfinity-27588397/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Dinu Infinity
+                </a>
+                from
+                <a href="https://pixabay.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Pixabay
+                </a>
+            </p>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- DOOR OPEN + MUSIC -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const enterBtn = document.getElementById("enterBtn");
+            const welcome = document.getElementById("welcome");
+            const main = document.getElementById("mainContent");
+            const audio = document.getElementById("weddingAudio");
+
+            let entered = false;
+
+            enterBtn.addEventListener("click", async function () {
+
+                if (entered) return;
+
+                entered = true;
+
+                /* PLAY WEDDING MUSIC */
+                if (audio) {
+                    audio.volume = 0.5;
+
+                    try {
+                        await audio.play();
+                    } catch (error) {
+                        console.log("Music could not play:", error);
+                    }
+                }
+
+                /* OPEN LEFT AND RIGHT DOORS */
+                welcome.classList.add("open");
+
+                /* SHOW MAIN WEBSITE AFTER DOOR ANIMATION */
+                setTimeout(function () {
+
+                    welcome.style.display = "none";
+                    main.style.display = "block";
+
+                    /* ACTIVATE FIRST PAGE */
+                    const pages = Array.from(
+                        main.querySelectorAll(":scope > section, :scope > footer")
+                    );
+
+                    pages.forEach(function (page, index) {
+                        page.classList.toggle("active", index === 0);
+                    });
+
+                    if (typeof showPage === "function") {
+                        showPage(0);
+                    }
+
+                }, 2600);
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- YOUR EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
